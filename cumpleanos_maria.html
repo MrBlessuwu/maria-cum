@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4d8">
+<title>¡Feliz cumpleaños, María! 🎂</title>
+<style>
+:root{
+  --cream:#fff8e8;--butter:#ffeaa6;--yellow:#f7d86b;--brown:#76513b;
+  --cocoa:#4d352b;--peach:#f4b887;--pink:#f7cbd0;--white:#fffdf7;
+  --shadow:0 12px 30px rgba(105,73,45,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--cocoa);font-family:"Trebuchet MS",system-ui,sans-serif;
+ background-color:var(--cream);
+ background-image:radial-gradient(#f3d99b 1px,transparent 1px);
+ background-size:22px 22px;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(100% - 28px,920px);margin:auto}
+.hero{
+ position:relative;overflow:hidden;text-align:center;padding:54px 18px 42px;
+ background:linear-gradient(135deg,#fff2c8,#fff9e9 58%,#fbe2d5);
+ border-bottom:3px dashed #e9c78b;
+}
+.hero:before,.hero:after{content:"♡";position:absolute;color:#e7c879;font-size:90px;opacity:.45}
+.hero:before{left:4%;top:8px;transform:rotate(-18deg)}
+.hero:after{right:5%;bottom:0;transform:rotate(15deg)}
+.pill{display:inline-block;background:#fffdf5;border:1px solid #ecd69e;border-radius:99px;padding:8px 15px;font-size:.85rem}
+h1{font-family:Georgia,serif;font-size:clamp(2.25rem,7vw,4.6rem);line-height:1.05;margin:18px 0 12px;color:#80533b}
+h1 span{color:#d78a58}
+.hero p{max-width:620px;margin:0 auto;line-height:1.7;font-size:1.05rem}
+.hero-art{font-size:clamp(2rem,7vw,3.6rem);margin-top:20px;letter-spacing:8px}
+main{padding:28px 0 60px}
+.intro,.game-card,.finish-card{
+ background:rgba(255,253,247,.94);border:2px solid #f0dfb8;border-radius:24px;
+ box-shadow:var(--shadow);padding:clamp(18px,4vw,30px);margin:20px 0;
+}
+.intro{text-align:center}
+h2{font-family:Georgia,serif;color:#80533b;font-size:clamp(1.45rem,4vw,2rem);margin:0 0 10px}
+p{line-height:1.65}
+.small{font-size:.9rem;color:#866b58}
+.progress-wrap{background:#f2e6cc;border-radius:99px;height:13px;overflow:hidden;margin:18px auto 8px;max-width:500px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#f0c75e,#e99c72);border-radius:99px;transition:width .35s}
+.progress-label{font-size:.9rem;font-weight:bold;color:#89694e}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.game-card{margin:0;min-width:0}
+.game-card:last-child{grid-column:1/-1}
+.game-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.num{width:38px;height:38px;display:grid;place-items:center;flex:none;background:var(--butter);border-radius:50%;font-weight:900}
+.game-card h3{font-family:Georgia,serif;font-size:1.18rem;margin:0;color:#80533b}
+.game-card p{margin:8px 0 14px}
+.btn{
+ border:0;border-radius:14px;padding:12px 17px;background:#805b43;color:white;
+ font-weight:800;box-shadow:0 4px 0 #60402f;transition:transform .12s,filter .12s;
+}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #60402f}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.light{background:#f7df91;color:#61452e;box-shadow:0 4px 0 #d4b568}
+.btn.pink{background:#d98f91;box-shadow:0 4px 0 #b86f76}
+.options{display:grid;gap:9px}
+.option{width:100%;text-align:left;background:#fff8e9;border:2px solid #eddbb7;color:#624a39;border-radius:13px;padding:11px 13px;font-weight:700}
+.option:hover{background:#fff0c8}
+.option:disabled{cursor:default;opacity:.8}
+.feedback{min-height:25px;font-weight:700;font-size:.92rem;margin:10px 0 0;color:#8a6345}
+.word{font-size:1.7rem;letter-spacing:5px;font-weight:900;color:#b8794c;text-align:center;background:#fff4d9;border-radius:14px;padding:14px}
+input[type=text]{width:100%;padding:13px;border:2px solid #ead8b6;border-radius:12px;background:#fffdf7;color:var(--cocoa);margin:5px 0 10px}
+.heart-game{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.heart{font-size:1.8rem;border:0;background:#fff1e8;border-radius:12px;padding:8px 11px;min-width:48px}
+.heart:disabled{opacity:.45}
+.finish-card{text-align:center;margin-top:26px;background:linear-gradient(145deg,#fff4cf,#fffdf7 65%,#fbe3d8)}
+.lock{font-size:2.2rem;margin-bottom:8px}
+.cake-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:12px;
+ width:min(100%,430px);min-height:100px;padding:18px 24px;border:4px solid #fff;
+ border-radius:28px;background:linear-gradient(145deg,#f6d36e,#f2a77f);
+ color:#593b2d;font-size:1.35rem;font-weight:1000;box-shadow:0 9px 0 #c98758,0 15px 25px #9d714333;
+ text-shadow:0 1px #fff8;transition:.2s;
+}
+.cake-button .cake{font-size:2.8rem}
+.cake-button:not(:disabled):hover{transform:translateY(-3px) rotate(-1deg)}
+.cake-button:disabled{filter:grayscale(.45);opacity:.65;cursor:not-allowed}
+.gift{display:none;margin:25px auto 0;max-width:650px;background:#fff;border:2px dashed #e5bd7c;border-radius:20px;padding:18px}
+.gift.show{display:block;animation:pop .45s ease}
+.gift img{display:block;max-width:100%;max-height:70vh;object-fit:contain;margin:12px auto;border-radius:12px}
+.upload-label{display:inline-block;margin:10px 0;color:#80533b;text-decoration:underline;font-weight:bold;cursor:pointer}
+input[type=file]{display:none}
+footer{text-align:center;padding:20px 10px 38px;color:#92765f;font-size:.9rem}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(max-width:650px){
+ .games{grid-template-columns:1fr}
+ .game-card:last-child{grid-column:auto}
+ .hero{padding-top:42px}
+ .hero:before{font-size:60px}.hero:after{font-size:60px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="pill">🎀 Un regalito hecho desde Guatemala 🇬🇹</div>
+ <h1>¡Feliz cumpleaños,<br><span>María!</span> 🎂</h1>
+ <p>Aunque haya un océano entre Guatemala y España, hoy te mando un abrazo tan grande que necesita pasaporte. 💌</p>
+ <div class="hero-art" aria-label="Decoraciones">🌼 🧸 💛 🎀 🧁</div>
+</header>
+
+<main class="wrap">
+ <section class="intro">
+  <h2>¡Bienvenida a tu mini fiesta! ✨</h2>
+  <p>Hoy no hay que estudiar, trabajar ni hacerse la persona adulta responsable… bueno, solo un poquito: tendrás que superar <b>5 mini retos</b> para desbloquear tu sorpresa final.</p>
+  <p class="small">No hay presión: aquí se viene a jugar, reírse y celebrar lo genial que eres.</p>
+  <div class="progress-wrap" aria-label="Progreso de los retos"><div class="progress" id="progress"></div></div>
+  <div class="progress-label" id="progressText">0 de 5 retos completados</div>
+ </section>
+
+ <section class="games" aria-label="Cinco retos de cumpleaños">
+  <article class="game-card" id="game1">
+   <div class="game-top"><div class="num">1</div><h3>El test cumpleañero 🧁</h3></div>
+   <p>Pregunta importantísima: ¿qué es obligatorio en un cumpleaños?</p>
+   <div class="options" id="quizOptions">
+    <button class="option" data-correct="false">Hacer la declaración de la renta</button>
+    <button class="option" data-correct="true">Comer pastel y recibir cariño</button>
+    <button class="option" data-correct="false">Ordenar todos los cajones</button>
+   </div>
+   <div class="feedback" id="fb1" aria-live="polite"></div>
+  </article>
+
+  <article class="game-card" id="game2">
+   <div class="game-top"><div class="num">2</div><h3>Palabra revuelta 🔤</h3></div>
+   <p>Ordena estas letras para descubrir lo que hoy se celebra:</p>
+   <div class="word">A T S I F E</div>
+   <input id="wordInput" type="text" placeholder="Escribe tu respuesta" autocomplete="off" aria-label="Respuesta del reto de palabra">
+   <button class="btn" id="wordBtn">Comprobar</button>
+   <div class="feedback" id="fb2" aria-live="polite"></div>
+  </article>
+
+  <article class="game-card" id="game3">
+   <div class="game-top"><div class="num">3</div><h3>Caza-corazones 💗</h3></div>
+   <p>Toca los <b>5 corazones escondidos</b>. ¡A ver esos reflejos!</p>
+   <div class="heart-game" id="heartGame">
+    <button class="heart" aria-label="Corazón">🌼</button><button class="heart" aria-label="Corazón">💗</button>
+    <button class="heart" aria-label="Corazón">🍮</button><button class="heart" aria-label="Corazón">💛</button>
+    <button class="heart" aria-label="Corazón">🐻</button><button class="heart" aria-label="Corazón">💖</button>
+    <button class="heart" aria-label="Corazón">🌷</button><button class="heart" aria-label="Corazón">💕</button>
+    <button class="heart" aria-label="Corazón">⭐</button>
+   </div>
+   <div class="feedback" id="fb3" aria-live="polite">Corazones encontrados: 0/5</div>
+  </article>
+
+  <article class="game-card" id="game4">
+   <div class="game-top"><div class="num">4</div><h3>¿Verdadero o falso? 🇬🇹🇪🇸</h3></div>
+   <p>Desde Guatemala hasta España, un cumpleaños se puede celebrar con cariño aunque sea a distancia.</p>
+   <div class="options" id="trueFalse">
+    <button class="option" data-correct="true">Verdadero, ¡obviamente!</button>
+    <button class="option" data-correct="false">Falso, el cariño no cruza fronteras</button>
+   </div>
+   <div class="feedback" id="fb4" aria-live="polite"></div>
+  </article>
+
+  <article class="game-card" id="game5">
+   <div class="game-top"><div class="num">5</div><h3>La misión: pedir un deseo 🌟</h3></div>
+   <p>Cierra los ojos un momentito, pide un deseo bonito y escribe una palabra que quieras que acompañe tu nuevo año.</p>
+   <input id="wishInput" type="text" maxlength="35" placeholder="Ej. alegría, aventuras, amor…" aria-label="Tu palabra para este año">
+   <button class="btn pink" id="wishBtn">Mi deseo está listo ✨</button>
+   <div class="feedback" id="fb5" aria-live="polite"></div>
+  </article>
+ </section>
+
+ <section class="finish-card">
+  <div class="lock" id="lockIcon">🔒🎂</div>
+  <h2>La sorpresa final te espera…</h2>
+  <p id="finishText">Completa los cinco retos para abrir tu regalito especial.</p>
+  <button class="cake-button" id="cakeBtn" disabled>
+   <span class="cake">🎂</span><span>¡Abrir mi pastel sorpresa!</span>
+  </button>
+  <div class="gift" id="gift" aria-live="polite">
+   <h2>¡Sorpresa, María! 💝</h2>
+   <p>Este dibujito viaja desde Guatemala hasta España con muchísimo cariño. ¡Espero que te saque una sonrisa!</p>
+   <img id="drawing" alt="Dibujo de feliz cumpleaños para María" hidden>
+   <p id="imageHelp" class="small">Para mostrar tu dibujo, selecciónalo aquí. Si colocas el archivo junto a esta página con el nombre <b>feliz cumpleaños maria españa.png</b>, también intentará cargarlo automáticamente.</p>
+   <label class="upload-label" for="drawingFile">🖼️ Elegir mi dibujo</label>
+   <input type="file" id="drawingFile" accept="image/png,image/jpeg,image/webp">
+   <div><a id="downloadLink" class="btn light" href="#" download="feliz cumpleaños maria españa.png" hidden>⬇️ Descargar el dibujo</a></div>
+   <p class="small" id="closingMessage">¡Feliz cumpleaños! Que este nuevo año te traiga momentos preciosos, risas inesperadas y muchísimas razones para sonreír. Un abrazo enorme desde Guatemala. 🇬🇹💛🇪🇸</p>
+  </div>
+ </section>
+</main>
+<footer>Hecho con cariño, pastel imaginario y un poquito de magia. 💛<br>De Guatemala para María, hasta España. 🇬🇹 → 🇪🇸</footer>
+
+<script>
+(() => {
+ const completed = new Set();
+ const progress = document.getElementById('progress');
+ const progressText = document.getElementById('progressText');
+ const cakeBtn = document.getElementById('cakeBtn');
+ const finishText = document.getElementById('finishText');
+ const lockIcon = document.getElementById('lockIcon');
+ function complete(n, message){
+  if(completed.has(n)) return;
+  completed.add(n);
+  document.getElementById('fb'+n).textContent = message;
+  const count = completed.size;
+  progress.style.width = (count/5*100)+'%';
+  progressText.textContent = count+' de 5 retos completados';
+  if(count===5){
+   cakeBtn.disabled=false;
+   lockIcon.textContent='🔓✨';
+   finishText.textContent='¡Lo lograste! Tu pastel y tu sorpresa ya están desbloqueados. 🥳';
+   cakeBtn.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+ }
+ document.querySelectorAll('#quizOptions .option').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   if(completed.has(1)) return;
+   if(btn.dataset.correct==='true'){
+    document.querySelectorAll('#quizOptions .option').forEach(b=>b.disabled=true);
+    complete(1,'¡Correctísimo! El pastel es una necesidad emocional. 🍰');
+   } else document.getElementById('fb1').textContent='Mmm… respuesta sospechosa. ¡Prueba otra vez! 😜';
+  });
+ });
+ document.getElementById('wordBtn').addEventListener('click',()=>{
+  if(completed.has(2)) return;
+  const answer=document.getElementById('wordInput').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(answer==='fiesta'){
+   document.getElementById('wordInput').disabled=true;document.getElementById('wordBtn').disabled=true;
+   complete(2,'¡Fiesta! Esa es la actitud. 🎉');
+  } else document.getElementById('fb2').textContent='¡Casi! Pista: empieza por F y termina en A.';
+ });
+ let hearts=0;
+ const heartButtons=[...document.querySelectorAll('#heartGame .heart')];
+ const heartIndices=[1,3,5,7,0];
+ heartButtons.forEach((btn,i)=>{
+  btn.addEventListener('click',()=>{
+   if(completed.has(3)||btn.disabled) return;
+   if(heartIndices.includes(i)){
+    btn.textContent='💝';btn.disabled=true;hearts++;
+    document.getElementById('fb3').textContent='Corazones encontrados: '+hearts+'/5';
+    if(hearts===5) complete(3,'¡Has encontrado todo el cariño escondido! 💗');
+   } else {
+    btn.textContent='✨';btn.disabled=true;
+    document.getElementById('fb3').textContent='Ese era brillo mágico, no corazón. ¡Sigue buscando! '+hearts+'/5';
+   }
+  });
+ });
+ document.querySelectorAll('#trueFalse .option').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   if(completed.has(4)) return;
+   if(btn.dataset.correct==='true'){
+    document.querySelectorAll('#trueFalse .option').forEach(b=>b.disabled=true);
+    complete(4,'¡Verdadero! Los kilómetros no pueden con el cariño. 🌍');
+   } else document.getElementById('fb4').textContent='¡Piénsalo otra vez! La distancia no manda aquí. 💌';
+  });
+ });
+ document.getElementById('wishBtn').addEventListener('click',()=>{
+  if(completed.has(5)) return;
+  const val=document.getElementById('wishInput').value.trim();
+  if(!val){document.getElementById('fb5').textContent='Escribe una palabrita para tu nuevo año. 💛';return;}
+  document.getElementById('wishInput').disabled=true;document.getElementById('wishBtn').disabled=true;
+  complete(5,'¡Que tu año esté lleno de '+val+'! Deseo concedido por el comité oficial de cumpleaños. ✨');
+ });
+
+ const gift=document.getElementById('gift'), drawing=document.getElementById('drawing');
+ const fileInput=document.getElementById('drawingFile'), downloadLink=document.getElementById('downloadLink');
+ let currentUrl=null;
+ function setDrawing(url){
+  drawing.src=url;drawing.hidden=false;downloadLink.href=url;downloadLink.hidden=false;
+  document.getElementById('imageHelp').textContent='¡Aquí está tu dibujo! Puedes verlo y descargarlo con el botón de abajo.';
+ }
+ cakeBtn.addEventListener('click',()=>{
+  if(completed.size!==5)return;
+  gift.classList.add('show');
+  gift.scrollIntoView({behavior:'smooth',block:'start'});
+  if(drawing.hidden){
+   const testImage=new Image();
+   testImage.onload=()=>{if(drawing.hidden)setDrawing('feliz cumpleaños maria españa.png');};
+   testImage.onerror=()=>{document.getElementById('imageHelp').textContent='¡La sorpresa está abierta! Ahora selecciona tu dibujo para mostrarlo y activar la descarga.';};
+   testImage.src='feliz cumpleaños maria españa.png';
+  }
+ });
+ fileInput.addEventListener('change',()=>{
+  const file=fileInput.files&&fileInput.files[0];if(!file)return;
+  if(currentUrl)URL.revokeObjectURL(currentUrl);
+  currentUrl=URL.createObjectURL(file);setDrawing(currentUrl);
+  downloadLink.download=file.name||'feliz cumpleaños maria españa.png';
+ });
+})();
+</script>
+</body>
+</html>
